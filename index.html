@@ -1,1 +1,92 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JK・Z世代スラング辞典</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>✌ JKスラング JK・Z世代スラング辞典</h1><p class="sub">jk-slang-dict</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JK用語辞典</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Hiragino Kaku Gothic ProN',sans-serif;background:linear-gradient(135deg,#ffeef8,#f0e6ff);color:#333;min-height:100vh;padding:1.5rem}
+.container{max-width:700px;margin:0 auto}
+h1{text-align:center;font-size:1.8rem;margin-bottom:.2rem;background:linear-gradient(135deg,#ff6b9d,#c44dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#a88;font-size:.85rem;margin-bottom:1.2rem}
+.search-box{position:relative;margin-bottom:1rem}
+.search-box input{width:100%;padding:.9rem 1rem .9rem 2.8rem;border:2px solid #f0d0e8;border-radius:14px;font-size:1rem;background:#fff;outline:none;transition:border-color .3s;font-family:inherit}
+.search-box input:focus{border-color:#ff6b9d}
+.search-box::before{content:'🔍';position:absolute;left:1rem;top:50%;transform:translateY(-50%)}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.fbtn{padding:.4rem .8rem;border:2px solid #f0d0e8;border-radius:999px;background:#fff;cursor:pointer;font-size:.78rem;font-family:inherit;transition:all .3s;color:#888}
+.fbtn:hover{border-color:#ff6b9d}.fbtn.on{background:linear-gradient(135deg,#ff6b9d,#c44dff);color:#fff;border-color:transparent}
+.count{text-align:center;color:#b99;font-size:.8rem;margin-bottom:.8rem}
+.card{background:#fff;border-radius:16px;padding:1.2rem;margin-bottom:.7rem;box-shadow:0 2px 16px rgba(200,100,150,.08);border:1px solid #f8e8f2;animation:pop .3s ease}
+.card-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;flex-wrap:wrap}
+.slang{font-size:1.3rem;font-weight:800;color:#d63384}
+.tag{font-size:.68rem;padding:.15rem .5rem;border-radius:999px;font-weight:600}
+.tag-sns{background:#e8f4fd;color:#1976d2}.tag-greeting{background:#e8f5e9;color:#388e3c}
+.tag-emotion{background:#fce4ec;color:#c62828}.tag-praise{background:#fff8e1;color:#f57f17}
+.tag-general{background:#f3e5f5;color:#7b1fa2}.tag-reaction{background:#fff3e0;color:#e65100}
+.meaning{color:#555;line-height:1.6;font-size:.9rem;margin-bottom:.4rem}
+.example{background:#fef8fb;border-radius:8px;padding:.5rem .8rem;font-size:.82rem;color:#a77;border-left:3px solid #ff6b9d}
+.era{font-size:.7rem;color:#bba;margin-top:.3rem}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(max-width:600px){h1{font-size:1.4rem}.slang{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>JK用語辞典</h1>
+  <p class="sub">女子高生・Z世代のスラングを解説</p>
+  <div class="search-box"><input id="q" placeholder="スラングを検索..." oninput="render()"></div>
+  <div class="filters" id="filters"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</div>
+<script>
+const cats={sns:'SNS',greeting:'挨拶',emotion:'感情',praise:'褒め言葉',general:'一般',reaction:'リアクション'};
+const tagCls={sns:'tag-sns',greeting:'tag-greeting',emotion:'tag-emotion',praise:'tag-praise',general:'tag-general',reaction:'tag-reaction'};
+const data=[
+  {w:'それな',cat:'reaction',m:'相手の意見に強く同意する表現。「その通りだ」の意味。',ex:'「テスト嫌すぎ」「それな〜」',yr:'2015〜'},
+  {w:'エモい',cat:'emotion',m:'感情が揺さぶられる、感慨深い、ノスタルジックな感じ。',ex:'夕焼けの写真見て「エモい...」',yr:'2018〜'},
+  {w:'ぴえん',cat:'emotion',m:'悲しい・泣きたい気持ちを表す。泣き顔の表現。',ex:'推しのライブ落選してぴえん',yr:'2019〜'},
+  {w:'草',cat:'reaction',m:'面白い、笑える。「w」が草に見えることから。',ex:'あの動画マジで草',yr:'2018〜'},
+  {w:'マジ卍',cat:'emotion',m:'とにかくヤバい、すごい、テンション上がる。意味は曖昧で勢い重視。',ex:'今日の放課後マジ卍だった',yr:'2017〜'},
+  {w:'ガチ',cat:'general',m:'本気の、本当の。冗談ではなくマジメな場面で使う。',ex:'ガチで好きなんだけど',yr:'2010〜'},
+  {w:'推し',cat:'general',m:'一番応援している人やキャラクター。',ex:'推しの新曲がヤバすぎる',yr:'2015〜'},
+  {w:'尊い',cat:'praise',m:'あまりに素晴らしくて崇拝レベル。推しに対して使う。',ex:'推しカプが尊すぎて無理',yr:'2016〜'},
+  {w:'ワンチャン',cat:'general',m:'もしかしたら可能性がある。ワンチャンス（one chance）の略。',ex:'ワンチャン明日テストないかも',yr:'2015〜'},
+  {w:'きゅんです',cat:'emotion',m:'胸がキュンとなるほど可愛い・ときめく。',ex:'あの告白シーンきゅんです',yr:'2020〜'},
+  {w:'ありよりのあり',cat:'reaction',m:'微妙に思えるが、よく考えるとアリ。肯定表現。',ex:'パイナップルのピザ？ありよりのあり',yr:'2017〜'},
+  {w:'パリピ',cat:'general',m:'パーティーピープルの略。社交的で盛り上がる人。',ex:'あの子マジパリピだよね',yr:'2015〜'},
+  {w:'りょ',cat:'greeting',m:'「了解」の超短縮形。LINEなどで素早く返す時に。',ex:'「明日10時ね」「りょ」',yr:'2014〜'},
+  {w:'おけまる',cat:'greeting',m:'「OK」をかわいく言った表現。おけ＋まる（。）。',ex:'集合場所変更ね！「おけまる〜」',yr:'2018〜'},
+  {w:'よき',cat:'praise',m:'良い、いい感じ。古語「よき」を現代風に使用。',ex:'その服よき！似合ってる',yr:'2017〜'},
+  {w:'フロリダ',cat:'sns',m:'「風呂に入るから離脱する」の略。SNSから一時離れる。',ex:'ちょっとフロリダするね',yr:'2017〜'},
+  {w:'あーね',cat:'reaction',m:'「あー、なるほどね」の短縮。軽い同意。',ex:'「道混んでたんだ」「あーね」',yr:'2016〜'},
+  {w:'ぱおん',cat:'emotion',m:'ぴえんの進化系。より激しく泣きたい気持ち。',ex:'宿題終わらなくてぱおん',yr:'2020〜'},
+  {w:'KP',cat:'sns',m:'「乾杯（KanPai）」の略。飲み物を掲げるときに。',ex:'タピオカでKP！',yr:'2018〜'},
+  {w:'チルい',cat:'emotion',m:'まったり落ち着いている、リラックスした雰囲気。chill＋い。',ex:'カフェでチルい午後を過ごす',yr:'2020〜'},
+  {w:'てぇてぇ',cat:'praise',m:'「尊い」が変化した表現。推しやカップリングに対して。',ex:'あの二人てぇてぇすぎる',yr:'2019〜'},
+  {w:'限界オタク',cat:'general',m:'推しへの愛が限界を超えた状態のオタク。',ex:'新グッズ出て限界オタクになった',yr:'2019〜'},
+  {w:'はにゃ？',cat:'reaction',m:'可愛く「え？何？」と聞き返す表現。',ex:'「明日テストだよ」「はにゃ？」',yr:'2021〜'},
+  {w:'知らんけど',cat:'reaction',m:'発言の最後に付けて責任を回避する関西発祥の表現。',ex:'あの店美味しいらしいよ、知らんけど',yr:'2019〜'},
+];
+let activeF='all';
+const fEl=document.getElementById('filters');
+const ab=document.createElement('button');ab.className='fbtn on';ab.textContent='すべて';
+ab.onclick=()=>{activeF='all';uf();render()};fEl.appendChild(ab);
+Object.entries(cats).forEach(([k,v])=>{const b=document.createElement('button');b.className='fbtn';b.textContent=v;b.onclick=()=>{activeF=k;uf();render()};fEl.appendChild(b)});
+function uf(){document.querySelectorAll('.fbtn').forEach((b,i)=>{const k=i===0?'all':Object.keys(cats)[i-1];b.classList.toggle('on',k===activeF)})}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const f=data.filter(d=>(activeF==='all'||d.cat===activeF)&&(!q||d.w.toLowerCase().includes(q)||d.m.includes(q)));
+  document.getElementById('count').textContent=`${f.length}件のスラング`;
+  document.getElementById('list').innerHTML=f.map(d=>`<div class="card">
+    <div class="card-top"><span class="slang">${d.w}</span><span class="tag ${tagCls[d.cat]}">${cats[d.cat]}</span></div>
+    <p class="meaning">${d.m}</p>
+    <div class="example">${d.ex}</div>
+    <div class="era">${d.yr}</div></div>`).join('');
+}
+render();
+</script>
+</body>
+</html>
