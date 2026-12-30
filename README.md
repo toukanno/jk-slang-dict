@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結するJK用語辞典アプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/jk-slang-dict/
+
+## ライセンス
+
+[MIT License](LICENSE)
